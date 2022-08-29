@@ -41,7 +41,7 @@ export SIM_DATA_PATTERN=Daily
 export SIM_DATA_PATTERN=Outage SIM_WAIT_DOWN_TIME=6,9,13,18,23
 ```
 
-## 09/29/2022 [grs][930][debug-test][RP Down][5M]scheduler100*50K, simulator5*40*25k
+## 08/29/2022 [grs][930][debug-test][RP Down][2M]scheduler40x50K, simulator5x16x25k
 - Build and commit information:  https://github.com/CentaurusInfra/global-resource-service/commit/80478ee939386b213e524c8d1c4889fe38083b36 
 ```
 80478ee (HEAD, upstream/main, sindica/main) Eligible sleep between simulator and scheduler, scheduler on same client machine (#151)
@@ -54,6 +54,39 @@ a0e1356 Issue 148 - code fix after merge. (#149)
 ```
 - additional env var
 ```
+--enable_metrics=false
+SCHEDULER_REQUEST_MACHINE=50000
+SCHEDULER_NUM=40
+SIM_RP_NUM=16
+NODES_PER_RP=25000
+```
+
+- Test Result:
+
+Test Case | Nodes Per RP | Scheduler # | Nodes per scheduler | Total Assigned Notes | Watch P50 (min/max-ms) | Watch P90 (min/max-ms) | Watch P99 (min/max-ms) | List (min/max-s) | Register (min/max-ms) | Metrics | Notes
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+1 | 25K | 40 (39) | 50K | 2M | 906/1050 | 1110/1151 | 1123/1163 | 1.39/1.57 | 59/1027 | N | N
+
+
+- Logs: 
+Logs can be found at sonyadev4:
+/home/sonyali/grs/logs/1se5si2cl/082922-205134
+
+
+## 08/29/2022 [grs][930][debug-test][RP Down][5M]scheduler100x50K, simulator5x40x25k
+- Build and commit information:  https://github.com/CentaurusInfra/global-resource-service/commit/80478ee939386b213e524c8d1c4889fe38083b36 
+```
+80478ee (HEAD, upstream/main, sindica/main) Eligible sleep between simulator and scheduler, scheduler on same client machine (#151)
+dbbdf33 Improvement for aggregator and simulator of Outage pattern (#150)
+a0e1356 Issue 148 - code fix after merge. (#149)
+31a7d40 Implement api to get node status (#147)
+680f4da Reduce lock level and period for list (#146)
+99d2195 Make maximum resource partition number per region 40. (#145)
+...
+```
+- additional env var
+```
+--enable_metrics=false
 --enable_metrics=false
 SCHEDULER_REQUEST_MACHINE=50000
 SCHEDULER_NUM=100
@@ -70,4 +103,4 @@ Test Case | Nodes Per RP | Scheduler # | Nodes per scheduler | Total Assigned No
 
 - Logs: 
 Logs can be found at sonyadev4:
-/home/sonyali/grs/logs/1se5si2cl/082922-205134
+
