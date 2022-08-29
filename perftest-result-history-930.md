@@ -98,9 +98,9 @@ NODES_PER_RP=25000
 
 Test Case | Nodes Per RP | Scheduler # | Nodes per scheduler | Total Assigned Notes | Watch P50 (min/max-ms) | Watch P90 (min/max-ms) | Watch P99 (min/max-ms) | List (min/max-s) | Register (min/max-ms) | Metrics | Notes
 -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
-1 | 25K | 40 (39) | 50K | 2M | 906/1050 | 1110/1151 | 1123/1163 | 1.39/1.57 | 59/1027 | N | N
+1 | 25K | 100 (99) | 50K | 5M | 723/998 | 997/1102 | 1020/1127 | 1.08/1.67 | 15/1300 | N | N
 
 
 - Logs: 
 Logs can be found at sonyadev4:
-
+/home/sonyali/grs/logs/5000000/Outage/082922-224601
