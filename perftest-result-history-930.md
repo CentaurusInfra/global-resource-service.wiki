@@ -104,3 +104,37 @@ Test Case | Nodes Per RP | Scheduler # | Nodes per scheduler | Total Assigned No
 - Logs: 
 Logs can be found at sonyadev4:
 /home/sonyali/grs/logs/5000000/Outage/082922-224601
+
+
+## 08/30/2022 [grs][930][debug-test][RP Down][2M]scheduler40x50K, simulator5x16x25k
+- Build and commit information:  https://github.com/sonyafenge/global-resource-service/tree/perftest-930-0824
+```
+a1fdbf6 (HEAD -> pr-schedulerdelaystart, origin/pr-schedulerdelaystart) change scheduler delay time for 1M/2M
+a2a5b07 (origin/pr-deslogdir, pr-deslogdir) change DES_LOG_DIR default value
+80478ee (upstream/main, sidica/main) Eligible sleep between simulator and scheduler, scheduler on same client machine (#151)
+dbbdf33 Improvement for aggregator and simulator of Outage pattern (#150)
+a0e1356 Issue 148 - code fix after merge. (#149)
+31a7d40 Implement api to get node status (#147)
+680f4da Reduce lock level and period for list (#146)
+99d2195 Make maximum resource partition number per region 40. (#145)
+...
+```
+- additional env var
+```
+--enable_metrics=false
+--enable_metrics=false
+SCHEDULER_REQUEST_MACHINE=50000
+SCHEDULER_NUM=40
+SIM_RP_NUM=16
+NODES_PER_RP=25000
+```
+
+- Test Result:
+
+Test Case | Nodes Per RP | Scheduler # | Nodes per scheduler | Total Assigned Notes | Watch P50 (min/max-ms) | Watch P90 (min/max-ms) | Watch P99 (min/max-ms) | List (min/max-s) | Register (min/max-ms) | Metrics | Notes
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+1 | 25K | 40 (29) | 50K | 2M | 854/974 | 1038/1119 | 1073/1139 | 1.36/1.59 | 59/83 | N | N
+
+
+- Logs: 
+Logs can be found at sonyadev4:/home/sonyali/grs/logs/2000000/Outage/083022-174806
