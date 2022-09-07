@@ -140,7 +140,7 @@ Test Case | Nodes Per RP | Scheduler # | Nodes per scheduler | Total Assigned No
 Logs can be found at sonyadev4:/home/sonyali/grs/logs/2000000/Outage/083022-174806
 
 
-## 09/06/2022 [grs][930][debug-test][Daily][5M]scheduler100x50K, simulator5x40x25k
+## 09/06/2022 [grs][930][debug-test][Daily][5M][Single Region][Metrics]scheduler100x50K, simulator5x40x25k
 - Build and commit information:  https://github.com/CentaurusInfra/global-resource-service/commit/4bf575c1fa61dfe4fdfd94494b77b248f0d4618e
 ```
 4bf575c (HEAD, upstream/main) change DES_LOG_DIR default value (#153)
@@ -182,3 +182,48 @@ Metrics Item | perc50 | perc90 | perc99 | Total count
 
 - Logs: 
 Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/Daily/090622-222451
+
+
+## 09/06/2022 [grs][930][debug-test][Daily][5M][Multi Region][Metrics]scheduler100x50K, simulator5x40x25k
+- Build and commit information:  https://github.com/CentaurusInfra/global-resource-service/commit/4bf575c1fa61dfe4fdfd94494b77b248f0d4618e
+```
+4bf575c (HEAD, upstream/main) change DES_LOG_DIR default value (#153)
+48fccfd Add GRS progress file
+cd3c9c0 change scheduler delay time for 1M/2M (#154)
+80478ee (sindica/main) Eligible sleep between simulator and scheduler, scheduler on same client machine (#151)
+dbbdf33 Improvement for aggregator and simulator of Outage pattern (#150)
+a0e1356 Issue 148 - code fix after merge. (#149)
+31a7d40 Implement api to get node status (#147)
+680f4da Reduce lock level and period for list (#146)
+99d2195 Make maximum resource partition number per region 40. (#145)
+...
+```
+- additional env var
+```
+SCHEDULER_REQUEST_MACHINE=50000
+SCHEDULER_NUM=100
+SIM_RP_NUM=40
+NODES_PER_RP=25000
+```
+
+- Test Result:
+
+Test Case | Nodes Per RP | Scheduler # | Nodes per scheduler | Total Assigned Notes | Watch P50 (min/max-ms) | Watch P90 (min/max-ms) | Watch P99 (min/max-ms) | List (min/max-s) | Register (min/max-ms) | Metrics | Notes
+-- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | --
+1 | 25K | 100 (99) | 50K | 5M | 55.91/92.67 | 91.09/127.11 | 110.13/136.42 | 1.13/1.79 | 14.93/134.89 | Y | N
+
+
+
+Metrics Item | perc50 | perc90 | perc99 | Total count
+-- | -- | -- | -- | --
+[Metrics][AGG_RECEIVED] | 65.372751ms | 100.499979ms | 117.034877ms | 5947
+[Metrics][DIS_RECEIVED] | 65.384097ms | 100.509367ms | 117.057475ms | 5947
+[Metrics][DIS_SENDING] | 65.75874ms | 100.912655ms | 117.389416ms | 5947
+[Metrics][DIS_SENT] | 65.759878ms | 100.91348ms | 117.390268ms | 5947
+[Metrics][SER_ENCODED] | 65.766027ms | 100.92214ms | 117.398885ms | 5947
+[Metrics][SER_SENT] | 65.775296ms | 100.931097ms | 117.405457ms | 5947
+
+
+
+- Logs: 
+Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/Daily/090622-235623
