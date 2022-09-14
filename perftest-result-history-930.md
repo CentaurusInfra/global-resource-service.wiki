@@ -227,3 +227,109 @@ Metrics Item | perc50 | perc90 | perc99 | Total count
 
 - Logs: 
 Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/Daily/090622-235623
+
+
+## 09/13/2022 [grs][930][debug-test][Daily] [5M][PR163][SingleRegion]scheduler100x50K, simulator5x40x25k
+- Build and commit information:  https://github.com/CentaurusInfra/global-resource-service/pull/163
+```
+ffe6e75 (HEAD, yb01/sim-lw) fix flush time bug to avoid long delays for smaller changes
+aee062d (yb01/sim-lw2) initial enabling of concurrent processing in lw
+d6bc224 (upstream/simulator-list-watch) list-watch approach from simulator to aggregator (#160)
+fa1c6d3 Revert "Temporary enable all watch latency for perf details."
+b3b9f0d Temporary enable all watch latency for perf details.
+187dd8a Aggregator list watch from simulator (#159)
+4bf575c (yb01/perf, yb01/main, carl/main) change DES_LOG_DIR default value (#153)
+48fccfd Add GRS progress file
+cd3c9c0 change scheduler delay time for 1M/2M (#154)
+...
+```
+- additional env var
+```
+SCHEDULER_REQUEST_MACHINE=50000
+SCHEDULER_NUM=100
+SIM_RP_NUM=40
+NODES_PER_RP=25000
+```
+
+- Logs: 
+Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/Daily/091322-215232
+
+
+## 09/13/2022 [grs][930][debug-test][Daily] [5M][PR163][crossRegion]scheduler100x50K, simulator5x40x25k
+- Build and commit information:  https://github.com/CentaurusInfra/global-resource-service/pull/163
+```
+ffe6e75 (HEAD, yb01/sim-lw) fix flush time bug to avoid long delays for smaller changes
+aee062d (yb01/sim-lw2) initial enabling of concurrent processing in lw
+d6bc224 (upstream/simulator-list-watch) list-watch approach from simulator to aggregator (#160)
+fa1c6d3 Revert "Temporary enable all watch latency for perf details."
+b3b9f0d Temporary enable all watch latency for perf details.
+187dd8a Aggregator list watch from simulator (#159)
+4bf575c (yb01/perf, yb01/main, carl/main) change DES_LOG_DIR default value (#153)
+48fccfd Add GRS progress file
+cd3c9c0 change scheduler delay time for 1M/2M (#154)
+...
+```
+- additional env var
+```
+SCHEDULER_REQUEST_MACHINE=50000
+SCHEDULER_NUM=100
+SIM_RP_NUM=40
+NODES_PER_RP=25000
+```
+
+- Logs: 
+Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/Daily/091322-234340
+
+
+## 09/14/2022 [grs][930][debug-test][RP Down] [5M][PR166]scheduler100x50K, simulator5x40x25k
+- Build and commit information:  https://github.com/CentaurusInfra/global-resource-service/commit/c1ceb297b7e53e790ccbbaff4b1d00d3d9dd13ac
+```
+c1ceb29 (HEAD, upstream/simulator-list-watch) disable scheduler watch delay log for regular perf runs (#166)
+51e06bf initial enabling of concurrent processing in lw (#163)
+d6bc224 list-watch approach from simulator to aggregator (#160)
+fa1c6d3 Revert "Temporary enable all watch latency for perf details."
+b3b9f0d Temporary enable all watch latency for perf details.
+187dd8a Aggregator list watch from simulator (#159)
+4bf575c (yb01/perf, yb01/main, carl/main) change DES_LOG_DIR default value (#153)
+...
+```
+- additional env var
+```
+SCHEDULER_REQUEST_MACHINE=50000
+SCHEDULER_NUM=100
+SIM_RP_NUM=40
+NODES_PER_RP=25000
+```
+
+- Logs: 
+Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/Outage/091422-185047
+
+
+## 09/14/2022 [grs][930][Nodequery][Daily] [5M][LS][CrossRegion]scheduler100x50K, simulator5x40x25k
+- Build and commit information:  https://github.com/sonyafenge/global-resource-service/tree/perftest-930-0914
+```
+761fa71 (HEAD, origin/perftest-930-0914) change to wait 90s to get all vms ready
+3d2fdf6 Revert "remove instance group from test setup (#162)"
+86e3c2e (origin/pr-listwatchmerge) disable scheduler watch delay log for regular perf runs (#166)
+4e827e9 initial enabling of concurrent processing in lw (#163)
+373d97e list-watch approach from simulator to aggregator (#160)
+0ee44f6 Revert "Temporary enable all watch latency for perf details."
+ecd7e23 Temporary enable all watch latency for perf details.
+9fc1e0d Aggregator list watch from simulator (#159)
+55749fa (upstream/main) Add function BatchLogicalNodesInquiry for redis store (#155)
+...
+```
+- additional env var
+```
+SCHEDULER_REQUEST_MACHINE=50000
+SCHEDULER_NUM=100
+SIM_RP_NUM=40
+NODES_PER_RP=25000
+```
+
+- Logs: 
+Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/Daily/091422-210046
+
+
+
+
