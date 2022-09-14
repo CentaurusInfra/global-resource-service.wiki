@@ -331,6 +331,33 @@ NODES_PER_RP=25000
 Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/Daily/091422-210046
 
 
-[release-summary-930-history.xlsx](https://github.com/CentaurusInfra/global-resource-service/files/9570108/release-summary-930-history.xlsx)
+
+## 09/14/2022 [grs][930][Nodequery with batch][Daily][metrics] [5M][LS][CrossRegion]scheduler100x50K, simulator5x40x25k
+- Build and commit information:  https://github.com/sonyafenge/global-resource-service/tree/perftest-930-0914
+```
+761fa71 (HEAD, origin/perftest-930-0914) change to wait 90s to get all vms ready
+3d2fdf6 Revert "remove instance group from test setup (#162)"
+86e3c2e (origin/pr-listwatchmerge) disable scheduler watch delay log for regular perf runs (#166)
+4e827e9 initial enabling of concurrent processing in lw (#163)
+373d97e list-watch approach from simulator to aggregator (#160)
+0ee44f6 Revert "Temporary enable all watch latency for perf details."
+ecd7e23 Temporary enable all watch latency for perf details.
+9fc1e0d Aggregator list watch from simulator (#159)
+55749fa (upstream/main) Add function BatchLogicalNodesInquiry for redis store (#155)
+...
+```
+- additional env var
+```
+SCHEDULER_REQUEST_MACHINE=50000
+SCHEDULER_NUM=100
+SIM_RP_NUM=40
+NODES_PER_RP=25000
+```
+
+- Logs: 
+Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/Daily/091422-222008
+
+
+[release-summary-930-history.xlsx](https://github.com/CentaurusInfra/global-resource-service/files/9570389/release-summary-930-history.xlsx)
 
 
