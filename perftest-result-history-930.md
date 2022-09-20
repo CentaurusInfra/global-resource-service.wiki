@@ -358,6 +358,118 @@ NODES_PER_RP=25000
 Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/Daily/091422-222008
 
 
-[release-summary-930-history.xlsx](https://github.com/CentaurusInfra/global-resource-service/files/9570389/release-summary-930-history.xlsx)
+
+## 09/16/2022 [grs][930][debug-test][MIX] [5M][Throughput][1RPDown]scheduler100x50K, simulator5x40x25k
+- Build and commit information:  https://github.com/sonyafenge/global-resource-service/tree/perftest-930-0916
+```
+304801e (HEAD -> perftest-930-0916, origin/perftest-930-0916) Should not flushall redis DB when service API starts
+60cd037 Change Redis default port to new port
+8c177bc (origin/pr-simdiffdatapattern) fix parameter change for wait_time_for_data_change_pattern
+306d7f6 support different data pattern for each simulator
+ef4d62e (upstream/simulator-list-watch) change delay to 90s to get all vms ready in test-setup (#177)
+33f4e2d changes to test throughput  (#175)
+8b3806a Revert "remove instance group from test setup (#162)" (#169) (#173)
+1a244ca Merge main into simulator-list-watch branch (#170)
+d28fafe Add sleep time for Daily data pattern (#165)
+...
+```
+- additional env var
+```
+SCHEDULER_REQUEST_MACHINE=50000
+SCHEDULER_NUM=100
+SIM_RP_NUM=40
+NODES_PER_RP=25000
+SIM_DATA_PATTERN=Daily,Outage,Daily,Daily,Daily 
+SIM_WAIT_DOWN_TIME=0,6,0,0,0 
+SIM_DOWN_RP_NUM=0,1,0,0,0
+```
+
+- Logs: 
+Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/091622-202259
 
 
+## 09/16/2022 [grs][930][debug-test][MIX] [5M][Throughput][10RPDown]scheduler100x50K, simulator5x40x25k
+- Build and commit information:  https://github.com/sonyafenge/global-resource-service/tree/perftest-930-0916
+```
+304801e (HEAD -> perftest-930-0916, origin/perftest-930-0916) Should not flushall redis DB when service API starts
+60cd037 Change Redis default port to new port
+8c177bc (origin/pr-simdiffdatapattern) fix parameter change for wait_time_for_data_change_pattern
+306d7f6 support different data pattern for each simulator
+ef4d62e (upstream/simulator-list-watch) change delay to 90s to get all vms ready in test-setup (#177)
+33f4e2d changes to test throughput  (#175)
+8b3806a Revert "remove instance group from test setup (#162)" (#169) (#173)
+1a244ca Merge main into simulator-list-watch branch (#170)
+d28fafe Add sleep time for Daily data pattern (#165)
+...
+```
+- additional env var
+```
+SCHEDULER_REQUEST_MACHINE=50000
+SCHEDULER_NUM=100
+SIM_RP_NUM=40
+NODES_PER_RP=25000
+SIM_DATA_PATTERN=Daily,Outage,Daily,Daily,Daily 
+SIM_WAIT_DOWN_TIME=4,7,4,4,4 
+SIM_DOWN_RP_NUM=0,10,0,0,0
+```
+
+- Logs: 
+Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/091622-222458
+
+## 09/16/2022 [grs][930][debug-test][MIX] [5M][Throughput][40RPDown]scheduler100x50K, simulator5x40x25k
+- Build and commit information:  https://github.com/sonyafenge/global-resource-service/tree/perftest-930-0916
+```
+304801e (HEAD -> perftest-930-0916, origin/perftest-930-0916) Should not flushall redis DB when service API starts
+60cd037 Change Redis default port to new port
+8c177bc (origin/pr-simdiffdatapattern) fix parameter change for wait_time_for_data_change_pattern
+306d7f6 support different data pattern for each simulator
+ef4d62e (upstream/simulator-list-watch) change delay to 90s to get all vms ready in test-setup (#177)
+33f4e2d changes to test throughput  (#175)
+8b3806a Revert "remove instance group from test setup (#162)" (#169) (#173)
+1a244ca Merge main into simulator-list-watch branch (#170)
+d28fafe Add sleep time for Daily data pattern (#165)
+...
+```
+- additional env var
+```
+SCHEDULER_REQUEST_MACHINE=50000
+SCHEDULER_NUM=100
+SIM_RP_NUM=40
+NODES_PER_RP=25000
+SIM_DATA_PATTERN=Daily,Outage,Daily,Daily,Daily 
+SIM_WAIT_DOWN_TIME=4,7,4,4,4 
+SIM_DOWN_RP_NUM=0,40,0,0,0
+```
+
+- Logs: 
+Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/091622-234845
+
+## 09/19/2022 [grs][930][debug-test][MIX] [5M][Throughput][200RPDown]scheduler100x50K, simulator5x40x25k
+- Build and commit information:  https://github.com/sonyafenge/global-resource-service/tree/perftest-930-0919
+```
+7cdd28d (HEAD -> perftest-930-0916) fix grep error for scv report
+e935fd4 add throughput data to scv report
+f856661 (origin/perftest-930-0919) Allow watch multiple regions in scheduler
+304801e (origin/perftest-930-0916) Should not flushall redis DB when service API starts
+60cd037 Change Redis default port to new port
+8c177bc fix parameter change for wait_time_for_data_change_pattern
+306d7f6 support different data pattern for each simulator
+ef4d62e (upstream/simulator-list-watch) change delay to 90s to get all vms ready in test-setup (#177)
+33f4e2d changes to test throughput  (#175)
+...
+```
+- additional env var
+```
+SCHEDULER_REQUEST_MACHINE=50000
+SCHEDULER_NUM=100
+SIM_RP_NUM=40
+NODES_PER_RP=25000
+SIM_DATA_PATTERN=Outage,Outage,Outage,Outage,Outage 
+SIM_WAIT_DOWN_TIME=7,7,7,7,7 
+SIM_DOWN_RP_NUM=40,40,40,40,40
+```
+
+- Logs: 
+Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/091922-184339
+
+[release-summary-930-history.xlsx](https://github.com/CentaurusInfra/global-resource-service/files/9611284/release-summary-930-history.xlsx)
