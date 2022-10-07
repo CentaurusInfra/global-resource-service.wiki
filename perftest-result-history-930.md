@@ -501,9 +501,13 @@ SIM_WAIT_DOWN_TIME=5,5,5,5,5
 SIM_DOWN_RP_NUM=0,0,0,0,0
 ```
 - Results:
+
 Perc 50: 11.83ms/47.72ms
+
 Perc 90: 51.54ms/88.51ms
+
 Perc 99: 72.36ms/90.05ms
+
 
 - Logs: 
 Logs can be found at sonyadev4:/home/sonyali/grs/logs/5000000/100622-235002
@@ -530,8 +534,11 @@ SIM_WAIT_DOWN_TIME=7,7,7,7,7
 SIM_DOWN_RP_NUM=40,40,40,40,40
 ```
 - Results:
+
 Perc 50: 21.27s/25.25s
+
 Perc 90: 43.86s/45.19s
+
 Perc 99: 47.59s/47.82s
 
 Throughput |   |  
