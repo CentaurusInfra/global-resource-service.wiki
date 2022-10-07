@@ -1,6 +1,6 @@
 # 2022 930 Release
 
-## [Daily Pattern]Common Test Setup
+## [Regular Changes]Common Test Setup
 - build branch: main - https://github.com/CentaurusInfra/global-resource-service
 - Env for 1M: 
 ```
@@ -20,11 +20,12 @@ export SIM_DATA_PATTERN=Daily
 ```
 - Env for 5M: 
 ```
-export GRS_INSTANCE_PREFIX=grs-daily-0822-100x50 AUTORUN_E2E=true SIM_NUM=5 CLIENT_NUM=5 SERVER_NUM=1
-export SERVER_ZONE=us-central1-a   SIM_ZONE=us-central1-a,us-east1-b,us-west2-a,us-west4-a,us-west3-c CLIENT_ZONE=us-west3-b,us-east4-b,us-central1-b,us-east1-c,us-central1-a
+export GRS_INSTANCE_PREFIX=grs-daily-1006-100x50 AUTORUN_E2E=true SIM_NUM=5 CLIENT_NUM=5 SERVER_NUM=1
+export SERVER_ZONE=us-central1-a   SIM_ZONE=us-central1-a,us-east1-b,us-west2-a,us-west4-a,us-west3-c CLIENT_ZONE=us-west3-b,us-west3-b,us-central1-b,us-east1-c,us-central1-a
 export SERVICE_EXTRA_ARGS="--enable_metrics=false"
 export SIM_REGIONS="Beijing,Shanghai,Wulan,Guizhou,Reserved1" SIM_RP_NUM=40 NODES_PER_RP=25000 SCHEDULER_REQUEST_MACHINE=50000 SCHEDULER_REQUEST_LIMIT=51000 SCHEDULER_NUM=100
-export SIM_DATA_PATTERN=Daily
+export SIM_DATA_PATTERN=Daily,Daily,Daily,Daily,Daily SIM_WAIT_DOWN_TIME=5,5,5,5,5 SIM_DOWN_RP_NUM=0,0,0,0,0
+export ENABLE_ADMIN_E2E=false
 ```
 - Cmd: 
 ```
@@ -35,10 +36,15 @@ export SIM_DATA_PATTERN=Daily
 ./hack/test-logcollect.sh
 ```
 
-## [RP OUtage]Common Test Setup
-- env: all same except
+## [Massive Node Outage]Common Test Setup
+- Env for 5M
 ```
-export SIM_DATA_PATTERN=Outage SIM_WAIT_DOWN_TIME=6,9,13,18,23
+export GRS_INSTANCE_PREFIX=grs-down-1006-100x50 AUTORUN_E2E=true SIM_NUM=5 CLIENT_NUM=5 SERVER_NUM=1
+export SERVER_ZONE=us-central1-a   SIM_ZONE=us-central1-a,us-east1-b,us-west2-a,us-west4-a,us-west3-c CLIENT_ZONE=us-west3-b,us-west3-b,us-central1-b,us-east1-c,us-central1-a
+export SERVICE_EXTRA_ARGS="--enable_metrics=false"
+export SIM_REGIONS="Beijing,Shanghai,Wulan,Guizhou,Reserved1" SIM_RP_NUM=40 NODES_PER_RP=25000 SCHEDULER_REQUEST_MACHINE=50000 SCHEDULER_REQUEST_LIMIT=51000 SCHEDULER_NUM=100
+export SIM_DATA_PATTERN=Outage,Outage,Outage,Outage,Outage SIM_WAIT_DOWN_TIME=7,7,7,7,7  SIM_DOWN_RP_NUM=40,40,40,40,40
+export ENABLE_ADMIN_E2E=false
 ```
 
 ## 08/29/2022 [grs][930][debug-test][RP Down][2M]scheduler40x50K, simulator5x16x25k
